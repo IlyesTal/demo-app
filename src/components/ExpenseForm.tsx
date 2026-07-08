@@ -244,7 +244,7 @@ export function ExpenseForm({ group }: { group: Group }) {
       <div className="row" style={{ marginTop: 16 }}>
         <button
           data-testid="add-expense-submit"
-          disabled={group.participants.length < 2 || includedMembers.length === 0}
+          disabled={group.participants.length < 1 || includedMembers.length === 0}
           onClick={submit}
         >
           Ajouter la dépense
