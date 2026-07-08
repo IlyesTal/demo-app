@@ -16,14 +16,15 @@ function result(errors: string[]): ValidationResult {
 }
 
 /**
- * Valide un groupe : nom non vide, >= 2 participants, noms non vides.
+ * Valide un groupe : nom non vide, >= 1 participant, noms non vides.
+ * Un groupe "solo" (1 seul participant) est autorisé.
  * (Le contrôle de doublon de nom est volontairement laissé de côté ici.)
  */
 export function validateGroup(name: string, participants: Participant[]): ValidationResult {
   const errors: string[] = [];
   if (name.trim() === '') errors.push('Le nom du groupe est obligatoire.');
-  if (participants.length < 2) {
-    errors.push('Un groupe doit avoir au moins 2 participants.');
+  if (participants.length < 1) {
+    errors.push('Un groupe doit avoir au moins 1 participant.');
   }
   if (participants.some((p) => p.name.trim() === '')) {
     errors.push('Les noms de participants ne peuvent pas être vides.');

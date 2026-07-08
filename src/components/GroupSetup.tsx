@@ -48,7 +48,7 @@ export function CreateGroup() {
 
       <div style={{ marginTop: 14 }}>
         <label style={{ fontSize: '0.8rem', color: 'var(--muted)' }}>
-          Participants (≥ 2)
+          Participants (≥ 1)
         </label>
         {names.map((n, i) => (
           <div className="row" key={i} style={{ marginTop: 8 }}>

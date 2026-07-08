@@ -95,16 +95,16 @@ const TESTS = [
   }],
 
   // --------------------------------------------------------------------------
-  [2, 'validation-groupe-1-participant', async (page) => {
-    // Tenter de créer un groupe avec 1 seul participant → erreur.
+  [2, 'creation-groupe-solo', async (page) => {
+    // Créer un groupe avec 1 seul participant → accepté (groupe "solo").
     await resetApp(page);
     await page.getByTestId('group-name-input').fill('Solo');
     await page.getByTestId('participant-input-0').fill('Alice');
     // Laisser le 2e champ vide
     await page.getByTestId('create-group-submit').click();
-    // Message d'erreur doit apparaître
-    await page.waitForSelector('[data-testid="group-errors"]');
-    await page.waitForTimeout(1500); // laisser le temps de lire l'erreur
+    // Le panneau participants doit apparaître, sans erreur.
+    await page.waitForSelector('[data-testid="participants-list"]');
+    await page.waitForTimeout(1500); // laisser le temps de voir le résultat
   }],
 
   // --------------------------------------------------------------------------

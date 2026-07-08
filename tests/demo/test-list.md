@@ -12,10 +12,10 @@
 
 ---
 
-## Test 02 — Validation : groupe avec 1 seul participant
-**Objectif :** Vérifier que la validation refuse < 2 participants.
+## Test 02 — Création d'un groupe solo (1 seul participant)
+**Objectif :** Vérifier qu'un groupe avec 1 seul participant se crée sans erreur.
 **Actions :** Saisir un nom de groupe, 1 seul participant → Créer.
-**Attendu :** Message d'erreur "Un groupe doit avoir au moins 2 participants."
+**Attendu :** Le panneau participants apparaît avec le nom unique, aucune erreur.
 
 ---
 
@@ -80,7 +80,7 @@
 | # | Nom | Type | Invariant vérifié |
 |---|-----|------|-------------------|
 | 01 | Création groupe valide | Happy path UI | — |
-| 02 | Validation < 2 participants | Validation | — |
+| 02 | Création groupe solo (1 participant) | Happy path UI | — |
 | 03 | Partage égal divisible | Logique pure | Σ parts == total |
 | 04 | Reste 1 centime (100€ ÷ 3) | Logique pure | Σ parts == total, déterminisme |
 | 05 | Mode pondéré 2/1/1 | Logique pure | Σ parts == total |
