@@ -1,0 +1,10 @@
+# Tests E2E (Playwright) — à écrire pendant la session.
+#
+# Flow de référence :
+#   créer un groupe -> ajouter 2-3 participants -> ajouter une dépense
+#   -> voir les soldes -> régler les comptes
+#
+# data-testid est l'attribut par défaut : page.getByTestId('group-name-input'), etc.
+# Exemple de fichier attendu : tests/e2e/flow.spec.ts
+#
+# Lancer : npm run test:e2e  (ou npm run test:e2e:ui)

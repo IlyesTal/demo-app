@@ -1,0 +1,13 @@
+# Tests UNITAIRES (Vitest) — à écrire pendant la session.
+#
+# Cible principale : src/lib/split.ts (fonctions pures, déterministes).
+# Exemple de fichier attendu : tests/unit/split.test.ts
+#
+# Pistes d'invariants à vérifier :
+#   - splitEqual  : somme des parts == total (y compris avec reste en centimes)
+#   - splitWeighted : idem, méthode du plus fort reste
+#   - splitExact  : erreur si somme != total
+#   - computeBalances : somme des soldes == 0
+#   - settle : après application, tous les soldes reviennent à 0
+#
+# Lancer : npm test  (ou npm run test:watch)
