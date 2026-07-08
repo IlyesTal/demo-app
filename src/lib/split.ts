@@ -43,10 +43,7 @@ function byName(a: Participant, b: Participant): number {
 
 /**
  * Partage égal d'un montant entre des membres.
- * base = floor(total / N). Le RESTE en centimes est distribué 1 par 1 aux
- * premiers membres dans l'ordre alphabétique du nom.
- *
- * Invariant : somme des parts == amount, toujours.
+ * Chaque membre reçoit floor(total / N) centimes.
  */
 export function splitEqual(amount: number, members: Participant[]): Shares {
   assertPositiveAmount(amount);
@@ -56,13 +53,10 @@ export function splitEqual(amount: number, members: Participant[]): Shares {
 
   const n = members.length;
   const base = Math.floor(amount / n);
-  let remainder = amount - base * n;
 
-  const sorted = [...members].sort(byName);
   const shares: Shares = {};
-  for (const m of sorted) {
-    shares[m.id] = base + (remainder > 0 ? 1 : 0);
-    if (remainder > 0) remainder -= 1;
+  for (const m of members) {
+    shares[m.id] = base;
   }
   return shares;
 }
